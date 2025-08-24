@@ -1,9 +1,12 @@
 plugins {
-    kotlin("jvm") version "2.1.20"
+    kotlin("jvm") version "1.9.24"
+    `kotlin-dsl`
+    `java-gradle-plugin`
+    `maven-publish`
 }
 
 group = "in.developingdeveloper"
-version = "1.0-SNAPSHOT"
+version = "1.0.0"
 
 repositories {
     mavenCentral()
@@ -16,6 +19,16 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
 }
+
 kotlin {
     jvmToolchain(21)
+}
+
+gradlePlugin {
+    plugins {
+        create("dockerPlugin") {
+            id = "in.developingdeveloper.docker-plugin"
+            implementationClass = "in.developingdeveloper.dockerplugin.DockerPlugin"
+        }
+    }
 }
