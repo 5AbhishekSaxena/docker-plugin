@@ -2,7 +2,7 @@ plugins {
     kotlin("jvm") version "1.9.24"
     `kotlin-dsl`
     `java-gradle-plugin`
-    `maven-publish`
+    id("maven-publish")
 }
 
 group = "in.developingdeveloper"
@@ -38,27 +38,4 @@ gradlePlugin {
     }
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            from(components["java"])
-        }
-    }
-
-    repositories {
-        maven {
-            val repositoryPath = if (version.toString().endsWith("SNAPSHOT")) {
-                "maven-snapshots"
-            } else {
-                "maven-releases"
-            }
-            url = uri("http://localhost:8081/repository/$repositoryPath/")
-            isAllowInsecureProtocol = true
-
-            credentials {
-                username = project.findProperty("nexusUsername") as String? ?: System.getenv("NEXUS_USERNAME")
-                password = project.findProperty("nexusPassword") as String? ?: System.getenv("NEXUS_PASSWORD")
-            }
-        }
-    }
-}
+apply(from = "buildscripts/publish-nexus.gradle.kts")
